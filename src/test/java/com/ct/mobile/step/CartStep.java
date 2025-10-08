@@ -1,0 +1,48 @@
+package com.ct.mobile.step;
+
+import com.ct.mobile.config.MobileDriverManager;
+import com.ct.mobile.view.CartView;
+import com.ct.mobile.view.HomeView;
+import io.appium.java_client.AppiumDriver;
+import org.openqa.selenium.By;
+import io.appium.java_client.MobileBy;
+import org.openqa.selenium.By;
+
+public class CartStep {
+
+    private final AppiumDriver driver;
+    private final HomeView homeView;
+    private final CartView cartView;
+
+    public CartStep() {
+        this.driver = MobileDriverManager.getDriver();
+        if (driver == null) throw new IllegalStateException("Driver no inicializado.");
+        this.homeView = new HomeView(driver);
+        this.cartView = new CartView(driver);
+    }
+
+    public void openHome() {
+        if (!homeView.showMainView()) {
+            throw new AssertionError("Pantalla principal de productos no visible");
+        }
+    }
+
+    public void validateProductsLoaded() {
+        // Solo validamos que el primer producto esté visible
+        if (!driver.findElement(By.id("com.saucelabs.mydemoapp.android:id/productTV")).isDisplayed()) {
+            throw new AssertionError("Productos no cargaron correctamente");
+        }
+    }
+
+    public void addProductToCart(String producto, int unidades) {
+        // Usamos AccessibilityId en vez de By.id del TextView
+        driver.findElement(MobileBy.AccessibilityId(producto)).click();
+        cartView.addToCart(unidades);
+    }
+
+    public void validateCartUpdated() {
+        if (!cartView.cartIsUpdated()) {
+            throw new AssertionError("Carrito no se actualizó correctamente");
+        }
+    }
+}
