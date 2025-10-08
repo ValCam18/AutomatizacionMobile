@@ -26,8 +26,10 @@ public class CartView {
     }
 
     public void addToCart(int unidades) {
-        By plusButton = MobileBy.AccessibilityId("Increase item quantity");
-        By addCartButton = MobileBy.AccessibilityId("Add to Cart");
+        //By plusButton = MobileBy.AccessibilityId("Increase item quantity");
+        //By addCartButton = MobileBy.AccessibilityId("Add to Cart");
+        By plusButton = By.id("com.saucelabs.mydemoapp.android:id/plusIV");
+        By addCartButton = By.id("com.saucelabs.mydemoapp.android:id/cartBt");
 
         // Scroll hasta que el botón + sea visible
         while (driver.findElements(plusButton).isEmpty()) {

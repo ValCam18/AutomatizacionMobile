@@ -12,4 +12,4 @@ Feature: Validar carrito de compras en la app SauceLabs
       | PRODUCTO                | UNIDADES |
       | Sauce Labs Backpack     |    1     |
       | Sauce Labs Bolt T-Shirt |    1     |
-      | Sauce Labs Bike Light   |    1     |
+      | Sauce Labs Bike Light   |    2     |

@@ -7,6 +7,10 @@ import io.appium.java_client.AppiumDriver;
 import org.openqa.selenium.By;
 import io.appium.java_client.MobileBy;
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import java.time.Duration;
+
 
 public class CartStep {
 
@@ -35,10 +39,21 @@ public class CartStep {
     }
 
     public void addProductToCart(String producto, int unidades) {
-        // Usamos AccessibilityId en vez de By.id del TextView
-        driver.findElement(MobileBy.AccessibilityId(producto)).click();
+        // Dar clic sobre el producto en la galería
+        By productLocator = homeView.product(producto);
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(productLocator))
+                .click();
+
+        // Esperar a que cargue la pantalla de detalle
+        By plusButton = MobileBy.AccessibilityId("Increase item quantity");
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.presenceOfElementLocated(plusButton));
+
+        // Agregar unidades al carrito
         cartView.addToCart(unidades);
     }
+
 
     public void validateCartUpdated() {
         if (!cartView.cartIsUpdated()) {
