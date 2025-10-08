@@ -10,6 +10,10 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import java.time.Duration;
+import io.appium.java_client.android.nativekey.AndroidKey;
+import io.appium.java_client.android.nativekey.KeyEvent;
+import io.appium.java_client.android.AndroidDriver;
+
 
 
 public class CartStep {
@@ -52,6 +56,7 @@ public class CartStep {
 
         // Agregar unidades al carrito
         cartView.addToCart(unidades);
+
     }
 
 
@@ -59,5 +64,6 @@ public class CartStep {
         if (!cartView.cartIsUpdated()) {
             throw new AssertionError("Carrito no se actualizó correctamente");
         }
+        ((AndroidDriver) driver).pressKey(new KeyEvent(AndroidKey.BACK));
     }
 }
